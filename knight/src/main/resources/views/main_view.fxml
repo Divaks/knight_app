@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="knightapp.ui.MainController">
+    <top>
+        <VBox spacing="10" style="-fx-padding: 10px;">
+            <Label text="Knight Ammunition Manager" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <HBox spacing="10">
+                <ComboBox fx:id="typeComboBox" promptText="Item Type">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Sword"/>
+                            <String fx:value="Helmet"/>
+                            <String fx:value="Shield"/>
+                            <String fx:value="Cuirass"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+                <TextField fx:id="nameField" promptText="Name"/>
+                <TextField fx:id="weightField" promptText="Weight" prefWidth="70"/>
+                <TextField fx:id="costField" promptText="Cost" prefWidth="70"/>
+                <TextField fx:id="materialField" promptText="Material" prefWidth="100"/>
+                <TextField fx:id="statField" promptText="Atk/Def Stat" prefWidth="80"/>
+                <Button text="Create &amp; Equip" onAction="#handleCreateAndEquip"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="ammunitionTable" prefHeight="300.0">
+            <columns>
+                <TableColumn text="Name" prefWidth="150.0">
+                    <cellValueFactory><PropertyValueFactory property="name" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Weight" prefWidth="80.0">
+                    <cellValueFactory><PropertyValueFactory property="weight" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Cost" prefWidth="80.0">
+                    <cellValueFactory><PropertyValueFactory property="cost" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Material" prefWidth="120.0">
+                    <cellValueFactory><PropertyValueFactory property="material" /></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" style="-fx-padding: 10px;">
+            <HBox spacing="10">
+                <Button text="Unequip Selected" onAction="#handleUnequip"/>
+                <Button text="Sort by Weight" onAction="#handleSortByWeight"/>
+            </HBox>
+            <HBox spacing="10">
+                <TextField fx:id="minPriceField" promptText="Min Price" prefWidth="80"/>
+                <TextField fx:id="maxPriceField" promptText="Max Price" prefWidth="80"/>
+                <Button text="Find by Price" onAction="#handleFindByPrice"/>
+                <Button text="Reset Filter" onAction="#handleResetFilter"/>
+            </HBox>
+            <HBox spacing="20" style="-fx-padding: 10 0 0 0;">
+                <Label text="Total Cost: " style="-fx-font-weight: bold;"/>
+                <Label fx:id="totalCostLabel" text="0.0"/>
+                <Label text="Total Weight: " style="-fx-font-weight: bold;"/>
+                <Label fx:id="totalWeightLabel" text="0.0"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

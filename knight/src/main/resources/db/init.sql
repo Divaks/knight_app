@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS knight (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ammunition (
+    id SERIAL PRIMARY KEY,
+    item_type VARCHAR(50) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    weight DOUBLE PRECISION NOT NULL,
+    cost DOUBLE PRECISION NOT NULL,
+    material VARCHAR(50) NOT NULL,
+    stat_value INT NOT NULL,
+    knight_id INT,
+    FOREIGN KEY (knight_id) REFERENCES knight(id) ON DELETE SET NULL
+);
